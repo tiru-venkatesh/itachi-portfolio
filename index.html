@@ -6,8 +6,6 @@
 <title>Tiru Venkatesh — AI / Software / Builder</title>
 <meta name="description" content="Tiru Venkatesh — AI and software builder. Virtual Factory AI (RealMind AI), Civic-IQ, and whatever ships next." />
 
-<!-- Display serif (cinematic register) + mono (developer/spec-sheet register).
-     Swap or self-host these if you'd rather not depend on Google Fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,32 +18,22 @@
 </head>
 <body>
 
-<!-- Preloader: shown until the primer frame set is ready (script.js
-     Phase A). Removed entirely under prefers-reduced-motion. -->
 <div class="hero-preloader" id="heroPreloader" aria-hidden="true">
   <span class="hero-preloader__pct"><span id="heroPreloaderPct">0</span>%</span>
 </div>
 
-<!-- Cursor-reactive ambient glow. Desktop-with-mouse only, see enhance.js. -->
 <div class="hero-cursor-glow" id="heroCursorGlow" aria-hidden="true"></div>
 
-<!-- ============================================================ -->
-<!-- 01 — CINEMATIC HERO. Itachi face → eyes, driven by scroll.    -->
-<!-- Mechanics documented in script.js / README.md — unchanged.    -->
-<!-- ============================================================ -->
 <section class="scroll-hero" id="itachiHero" style="--scroll-length: 350vh;">
   <div class="scroll-hero__sticky">
 
     <canvas class="scroll-hero__canvas" id="itachiCanvas" aria-hidden="true"></canvas>
 
-    <!-- Cinematic layer: vignette + film grain, purely decorative -->
     <div class="scroll-hero__vignette" aria-hidden="true"></div>
     <div class="scroll-hero__grain" aria-hidden="true"></div>
 
-    <!-- Signature: a faint red glow that builds with progress -->
     <div class="scroll-hero__glow" aria-hidden="true"></div>
 
-    <!-- Signature: crow silhouettes, driven purely by --progress, zero JS cost -->
     <div class="scroll-hero__crows" aria-hidden="true">
       <span class="crow crow--a"></span>
       <span class="crow crow--b"></span>
@@ -59,17 +47,12 @@
       <p class="scroll-hero__manifesto" data-reveal="rise" style="--reveal-offset: 3300ms;">Every project here ships in public — bugs, rewrites, and all.</p>
     </div>
 
-    <!-- Climax payoff — three words igniting in sequence as progress
-         nears the eyes: Focus → Work → Achieve. Stacked in the same
-         spot so each crossfades into the next rather than competing
-         for space. Pure CSS, driven by --progress. -->
     <div class="scroll-hero__climax" aria-hidden="true">
       <p class="scroll-hero__climax-word" style="--climax-start: 0.34; --climax-end: 0.60;">Focus.</p>
       <p class="scroll-hero__climax-word" style="--climax-start: 0.55; --climax-end: 0.81;">Work.</p>
       <p class="scroll-hero__climax-word" style="--climax-start: 0.76; --climax-end: 1.15;">Achieve.</p>
     </div>
 
-    <!-- Scroll-progress rail: pure CSS, reads --progress from .scroll-hero -->
     <div class="scroll-hero__rail" aria-hidden="true">
       <div class="scroll-hero__rail-fill"></div>
     </div>
@@ -82,9 +65,6 @@
   </div>
 </section>
 
-<!-- ============================================================ -->
-<!-- 02 — WHO I AM                                                  -->
-<!-- ============================================================ -->
 <section class="site-section" id="who">
   <div class="site-section__inner site-section__inner--wide who__layout">
     <div class="who__text">
@@ -110,9 +90,6 @@
   </div>
 </section>
 
-<!-- ============================================================ -->
-<!-- 03 — WHAT I BUILD                                              -->
-<!-- ============================================================ -->
 <section class="site-section site-section--alt" id="build">
   <div class="site-section__inner">
     <p class="site-section__eyebrow">03 — What I Build</p>
@@ -129,9 +106,6 @@
   </div>
 </section>
 
-<!-- ============================================================ -->
-<!-- 04 — VIRTUAL FACTORY AI / REALMIND AI                          -->
-<!-- ============================================================ -->
 <section class="site-section" id="realmind">
   <img class="project-ornament project-ornament--blade" src="images/blade.png" alt="" aria-hidden="true" loading="lazy" width="1278" height="1230">
   <div class="site-section__inner site-section__inner--wide">
@@ -153,9 +127,6 @@
   </div>
 </section>
 
-<!-- ============================================================ -->
-<!-- 05 — CIVIC-IQ                                                  -->
-<!-- ============================================================ -->
 <section class="site-section site-section--alt" id="civiciq">
   <img class="project-ornament project-ornament--sword" src="images/sword.png" alt="" aria-hidden="true" loading="lazy" width="1536" height="1024">
   <div class="site-section__inner site-section__inner--wide">
@@ -163,15 +134,51 @@
     <h2 class="site-section__title" data-reveal="rise">Civic-IQ</h2>
     <p class="project__role" data-reveal="rise">AI-powered civic intelligence platform</p>
 
+    <!-- Showcase card: tech badges + character art + formula, framed
+         as one unit rather than plain running copy. Play button is a
+         placeholder affordance — wire it to a real demo clip once one
+         exists; it's disabled rather than faked so it doesn't promise
+         a video that isn't there yet. -->
+    <div class="showcase-card" data-reveal="rise">
+      <ul class="showcase-card__chips" aria-label="Civic-IQ tech stack">
+        <li>AI Products</li>
+        <li>AI Agents</li>
+        <li>Python</li>
+        <li>React</li>
+        <li>LLMs</li>
+      </ul>
+
+      <div class="showcase-card__media">
+        <img src="images/itachi-card.png" alt="" loading="lazy" width="1024" height="536">
+        <button class="showcase-card__play" type="button" aria-label="Demo video coming soon" disabled>
+          <span class="showcase-card__play-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="showcase-card__body">
+        <h3 class="showcase-card__title">Civic-IQ</h3>
+        <p class="showcase-card__desc">
+          Civic-IQ analyzes incoming complaints, scores each one for
+          priority, flags duplicates, and routes them to the right
+          department — with a map-based view of everything coming in.
+        </p>
+
+        <div class="showcase-card__formula">
+          <p class="showcase-card__formula-label">Priority formula</p>
+          <ul class="showcase-card__formula-list">
+            <li><span class="term">Severity</span><span class="weight">0.40</span></li>
+            <li><span class="term">Population Affected</span><span class="weight">0.25</span></li>
+            <li><span class="term">Delay Impact</span><span class="weight">0.20</span></li>
+            <li><span class="term">Weather / Risk</span><span class="weight">0.15</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
     <dl class="spec-list">
       <dt>Problem</dt>
       <dd>Most civic complaint platforms just collect complaints — they don't
         help authorities prioritize or route them.</dd>
-
-      <dt>What I built</dt>
-      <dd>Civic-IQ analyzes incoming complaints, scores each one for priority,
-        flags duplicates, and routes them to the right department — with a
-        map-based view of everything coming in.</dd>
 
       <dt>Technology</dt>
       <dd>
@@ -201,9 +208,6 @@
   </div>
 </section>
 
-<!-- ============================================================ -->
-<!-- 06 — SKILLS                                                    -->
-<!-- ============================================================ -->
 <section class="site-section" id="skills">
   <div class="site-section__inner site-section__inner--wide">
     <p class="site-section__eyebrow">06 — Skills</p>
@@ -277,9 +281,6 @@
   </div>
 </section>
 
-<!-- ============================================================ -->
-<!-- 07 — JOURNEY                                                   -->
-<!-- ============================================================ -->
 <section class="site-section site-section--alt" id="journey">
   <div class="site-section__inner">
     <p class="site-section__eyebrow">07 — Journey</p>
@@ -295,9 +296,6 @@
   </div>
 </section>
 
-<!-- ============================================================ -->
-<!-- 08 — CONTACT                                                   -->
-<!-- ============================================================ -->
 <section class="site-section" id="contact">
   <div class="site-section__inner">
     <p class="site-section__eyebrow">08 — Contact</p>
@@ -308,7 +306,6 @@
     <a class="contact__cta" data-reveal="rise" href="https://instagram.com/lockintiru" target="_blank" rel="noopener">
       @lockintiru <span class="contact__cta-arrow" aria-hidden="true">→</span>
     </a>
-    <!-- TODO(Tiru): add email / GitHub / LinkedIn here once you want them public. -->
   </div>
 </section>
 
