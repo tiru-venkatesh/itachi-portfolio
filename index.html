@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tiru Venkatesh — AI / Software / Builder</title>
+<meta name="description" content="Tiru Venkatesh — AI and software builder. Virtual Factory AI (RealMind AI), Civic-IQ, and whatever ships next." />
+
+<!-- Display serif (cinematic register) + mono (developer/spec-sheet register).
+     Swap or self-host these if you'd rather not depend on Google Fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Preloader: shown until the primer frame set is ready (script.js
+     Phase A). Removed entirely under prefers-reduced-motion. -->
+<div class="hero-preloader" id="heroPreloader" aria-hidden="true">
+  <span class="hero-preloader__pct"><span id="heroPreloaderPct">0</span>%</span>
+</div>
+
+<!-- Cursor-reactive ambient glow. Desktop-with-mouse only, see enhance.js. -->
+<div class="hero-cursor-glow" id="heroCursorGlow" aria-hidden="true"></div>
+
+<!-- ============================================================ -->
+<!-- 01 — CINEMATIC HERO. Itachi face → eyes, driven by scroll.    -->
+<!-- Mechanics documented in script.js / README.md — unchanged.    -->
+<!-- ============================================================ -->
+<section class="scroll-hero" id="itachiHero" style="--scroll-length: 350vh;">
+  <div class="scroll-hero__sticky">
+
+    <canvas class="scroll-hero__canvas" id="itachiCanvas" aria-hidden="true"></canvas>
+
+    <!-- Cinematic layer: vignette + film grain, purely decorative -->
+    <div class="scroll-hero__vignette" aria-hidden="true"></div>
+    <div class="scroll-hero__grain" aria-hidden="true"></div>
+
+    <!-- Signature: a faint red glow that builds with progress -->
+    <div class="scroll-hero__glow" aria-hidden="true"></div>
+
+    <!-- Signature: crow silhouettes, driven purely by --progress, zero JS cost -->
+    <div class="scroll-hero__crows" aria-hidden="true">
+      <span class="crow crow--a"></span>
+      <span class="crow crow--b"></span>
+      <span class="crow crow--c"></span>
+    </div>
+
+    <div class="scroll-hero__content">
+      <p class="scroll-hero__eyebrow" data-reveal="chars">Tiru Venkatesh</p>
+      <h1 class="scroll-hero__heading" data-reveal="words" data-reveal-accent="AI">Building with AI</h1>
+      <p class="scroll-hero__tagline" data-reveal="rise">AI Engineer · Full-Stack Builder · @lockintiru</p>
+    </div>
+
+    <!-- Scroll-progress rail: pure CSS, reads --progress from .scroll-hero -->
+    <div class="scroll-hero__rail" aria-hidden="true">
+      <div class="scroll-hero__rail-fill"></div>
+    </div>
+
+    <div class="scroll-hero__scrollcue" id="itachiScrollCue">
+      <span>Scroll</span>
+      <span class="scroll-hero__scrollcue-line"></span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 02 — WHO I AM                                                  -->
+<!-- ============================================================ -->
+<section class="site-section" id="who">
+  <div class="site-section__inner site-section__inner--wide who__layout">
+    <div class="who__text">
+      <p class="site-section__eyebrow">02 — Who I Am</p>
+      <h2 class="site-section__title" data-reveal="rise">I build things.</h2>
+      <p class="site-section__lede" data-reveal="rise">
+        I'm <strong>Tiru Venkatesh</strong>, 18. First semester of
+        <strong>B.Tech CSE at JNTU Narsampet</strong> is done, and most of my
+        actual hours go into what happens outside the syllabus: AI and
+        software engineering, building real products rather than just
+        studying how they work.
+      </p>
+      <p class="site-section__lede" data-reveal="rise" style="margin-top: 1.1rem;">
+        I'm not trying to present myself as someone who only codes along with
+        a course. I'm a young builder documenting the journey as I turn ideas
+        into things that actually run — that's the whole point of
+        <strong>@lockintiru</strong>.
+      </p>
+    </div>
+    <figure class="who__portrait" data-reveal="rise" aria-hidden="true">
+      <img src="images/itachi.png" alt="" loading="lazy" width="1240" height="1269">
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 03 — WHAT I BUILD                                              -->
+<!-- ============================================================ -->
+<section class="site-section site-section--alt" id="build">
+  <div class="site-section__inner">
+    <p class="site-section__eyebrow">03 — What I Build</p>
+    <h2 class="site-section__title" data-reveal="rise">Where I spend my time.</h2>
+    <ul class="chip-row" data-reveal="stagger" aria-label="Areas I build in">
+      <li class="chip" style="--i:0">AI Products</li>
+      <li class="chip" style="--i:1">Developer Tools</li>
+      <li class="chip" style="--i:2">SaaS</li>
+      <li class="chip" style="--i:3">AI Agents</li>
+      <li class="chip" style="--i:4">LLM Applications</li>
+      <li class="chip" style="--i:5">RAG Systems</li>
+      <li class="chip" style="--i:6">Full-Stack Applications</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 04 — VIRTUAL FACTORY AI / REALMIND AI                          -->
+<!-- ============================================================ -->
+<section class="site-section" id="realmind">
+  <img class="project-ornament project-ornament--blade" src="images/blade.png" alt="" aria-hidden="true" loading="lazy" width="1278" height="1230">
+  <div class="site-section__inner site-section__inner--wide">
+    <p class="site-section__eyebrow">04 — Project</p>
+    <h2 class="site-section__title" data-reveal="rise">Virtual Factory AI — RealMind AI</h2>
+    <p class="project__role" data-reveal="rise">Founder &amp; AI Engineer</p>
+
+    <dl class="spec-list">
+      <dt>Focus</dt>
+      <dd>Practical AI workflows, inference visibility, and intelligent systems.</dd>
+
+      <dt>What it is</dt>
+      <dd>An AI inference logging platform — infrastructure for seeing what's
+        actually happening when an AI system runs, not just trusting that it did.</dd>
+
+      <dt>Status</dt>
+      <dd class="is-placeholder">— add current milestone —</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 05 — CIVIC-IQ                                                  -->
+<!-- ============================================================ -->
+<section class="site-section site-section--alt" id="civiciq">
+  <img class="project-ornament project-ornament--sword" src="images/sword.png" alt="" aria-hidden="true" loading="lazy" width="1536" height="1024">
+  <div class="site-section__inner site-section__inner--wide">
+    <p class="site-section__eyebrow">05 — Project</p>
+    <h2 class="site-section__title" data-reveal="rise">Civic-IQ</h2>
+    <p class="project__role" data-reveal="rise">AI-powered civic intelligence platform</p>
+
+    <dl class="spec-list">
+      <dt>Problem</dt>
+      <dd>Most civic complaint platforms just collect complaints — they don't
+        help authorities prioritize or route them.</dd>
+
+      <dt>What I built</dt>
+      <dd>Civic-IQ analyzes incoming complaints, scores each one for priority,
+        flags duplicates, and routes them to the right department — with a
+        map-based view of everything coming in.</dd>
+
+      <dt>Technology</dt>
+      <dd>
+        <ul class="chip-row" data-reveal="stagger" aria-label="Civic-IQ tech stack" style="margin-top:0;">
+          <li class="chip" style="--i:0">React</li>
+          <li class="chip" style="--i:1">Vite</li>
+          <li class="chip" style="--i:2">FastAPI</li>
+          <li class="chip" style="--i:3">Groq</li>
+          <li class="chip" style="--i:4">Firebase / Firestore</li>
+          <li class="chip" style="--i:5">Google Maps</li>
+          <li class="chip" style="--i:6">Render</li>
+          <li class="chip" style="--i:7">Vercel / Netlify</li>
+        </ul>
+      </dd>
+
+      <dt>Status</dt>
+      <dd class="is-placeholder">— add current milestone —</dd>
+    </dl>
+
+    <div class="formula-card" data-reveal="rise">
+      <p class="formula-card__label">How priority is scored</p>
+      <pre class="formula-card__eq"><span class="term">Priority</span> = Severity              × <span class="weight">0.40</span>
+         + Population Affected   × <span class="weight">0.25</span>
+         + Delay Impact          × <span class="weight">0.20</span>
+         + Weather / Risk        × <span class="weight">0.15</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 06 — SKILLS                                                    -->
+<!-- ============================================================ -->
+<section class="site-section" id="skills">
+  <div class="site-section__inner site-section__inner--wide">
+    <p class="site-section__eyebrow">06 — Skills</p>
+    <h2 class="site-section__title" data-reveal="rise">What I work with.</h2>
+
+    <div class="skills-grid">
+      <div class="skills-group">
+        <p class="skills-group__label">Programming</p>
+        <ul class="chip-row" data-reveal="stagger">
+          <li class="chip" style="--i:0">Python</li>
+          <li class="chip" style="--i:1">JavaScript</li>
+          <li class="chip" style="--i:2">TypeScript</li>
+        </ul>
+      </div>
+
+      <div class="skills-group">
+        <p class="skills-group__label">Frontend</p>
+        <ul class="chip-row" data-reveal="stagger">
+          <li class="chip" style="--i:0">React</li>
+          <li class="chip" style="--i:1">Vite</li>
+          <li class="chip" style="--i:2">HTML</li>
+          <li class="chip" style="--i:3">CSS</li>
+        </ul>
+      </div>
+
+      <div class="skills-group">
+        <p class="skills-group__label">Backend</p>
+        <ul class="chip-row" data-reveal="stagger">
+          <li class="chip" style="--i:0">Node.js</li>
+          <li class="chip" style="--i:1">Django</li>
+          <li class="chip" style="--i:2">FastAPI</li>
+          <li class="chip" style="--i:3">Express</li>
+        </ul>
+      </div>
+
+      <div class="skills-group">
+        <p class="skills-group__label">Databases / Storage</p>
+        <ul class="chip-row" data-reveal="stagger">
+          <li class="chip" style="--i:0">MongoDB</li>
+          <li class="chip" style="--i:1">Firebase</li>
+          <li class="chip" style="--i:2">Firestore</li>
+        </ul>
+      </div>
+
+      <div class="skills-group">
+        <p class="skills-group__label">AI / Machine Learning</p>
+        <ul class="chip-row" data-reveal="stagger">
+          <li class="chip" style="--i:0">AI/ML</li>
+          <li class="chip" style="--i:1">LLMs</li>
+          <li class="chip" style="--i:2">RAG</li>
+          <li class="chip" style="--i:3">AI Agents</li>
+          <li class="chip" style="--i:4">OpenCV</li>
+          <li class="chip" style="--i:5">TensorFlow</li>
+          <li class="chip" style="--i:6">Generative AI</li>
+        </ul>
+      </div>
+
+      <div class="skills-group">
+        <p class="skills-group__label">Tools / Platforms</p>
+        <ul class="chip-row" data-reveal="stagger">
+          <li class="chip" style="--i:0">Git</li>
+          <li class="chip" style="--i:1">GitHub</li>
+          <li class="chip" style="--i:2">Google Cloud</li>
+          <li class="chip" style="--i:3">Vercel</li>
+          <li class="chip" style="--i:4">Netlify</li>
+          <li class="chip" style="--i:5">Render</li>
+          <li class="chip" style="--i:6">Google Maps Platform</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 07 — JOURNEY                                                   -->
+<!-- ============================================================ -->
+<section class="site-section site-section--alt" id="journey">
+  <div class="site-section__inner">
+    <p class="site-section__eyebrow">07 — Journey</p>
+    <div class="journey__now" data-reveal="rise">
+      <span class="journey__now-dot" aria-hidden="true"></span>
+      <p class="site-section__lede" style="margin:0;">
+        Right now: <strong>B.Tech CSE at JNTU Narsampet</strong>, first
+        semester down. Everything else on this page — RealMind AI, Civic-IQ —
+        has been happening in parallel with that, not after it.
+      </p>
+    </div>
+    <p class="site-section__note" data-reveal="rise">// this section grows as the journey does</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 08 — CONTACT                                                   -->
+<!-- ============================================================ -->
+<section class="site-section" id="contact">
+  <div class="site-section__inner">
+    <p class="site-section__eyebrow">08 — Contact</p>
+    <h2 class="site-section__title" data-reveal="rise">Let's build something.</h2>
+    <p class="site-section__lede" data-reveal="rise">
+      Best place to follow along or reach out is <strong>@lockintiru</strong>.
+    </p>
+    <a class="contact__cta" data-reveal="rise" href="https://instagram.com/lockintiru" target="_blank" rel="noopener">
+      @lockintiru <span class="contact__cta-arrow" aria-hidden="true">→</span>
+    </a>
+    <!-- TODO(Tiru): add email / GitHub / LinkedIn here once you want them public. -->
+  </div>
+</section>
+
+<footer class="site-footer">
+  <img class="site-footer__mark" src="images/logo.png" alt="" aria-hidden="true" loading="lazy" width="1254" height="1254">
+  <span>Tiru Venkatesh — AI · Software · Builder</span>
+  <a href="https://instagram.com/lockintiru" target="_blank" rel="noopener">@lockintiru</a>
+</footer>
+
+<script src="script.js"></script>
+<script src="text-reveal.js"></script>
+<script src="enhance.js"></script>
+</body>
+</html>
