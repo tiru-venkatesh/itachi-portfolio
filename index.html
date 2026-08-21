@@ -55,7 +55,18 @@
     <div class="scroll-hero__content">
       <p class="scroll-hero__eyebrow" data-reveal="chars">Tiru Venkatesh</p>
       <h1 class="scroll-hero__heading" data-reveal="words" data-reveal-accent="AI">Building with AI</h1>
-      <p class="scroll-hero__tagline" data-reveal="rise">AI Engineer · Full-Stack Builder · @lockintiru</p>
+      <p class="scroll-hero__tagline" data-reveal="words" style="--reveal-offset: 2300ms;">AI Engineer · Full-Stack Builder · @lockintiru</p>
+      <p class="scroll-hero__manifesto" data-reveal="rise" style="--reveal-offset: 3300ms;">Every project here ships in public — bugs, rewrites, and all.</p>
+    </div>
+
+    <!-- Climax payoff — three words igniting in sequence as progress
+         nears the eyes: Focus → Work → Achieve. Stacked in the same
+         spot so each crossfades into the next rather than competing
+         for space. Pure CSS, driven by --progress. -->
+    <div class="scroll-hero__climax" aria-hidden="true">
+      <p class="scroll-hero__climax-word" style="--climax-start: 0.34; --climax-end: 0.60;">Focus.</p>
+      <p class="scroll-hero__climax-word" style="--climax-start: 0.55; --climax-end: 0.81;">Work.</p>
+      <p class="scroll-hero__climax-word" style="--climax-start: 0.76; --climax-end: 1.15;">Achieve.</p>
     </div>
 
     <!-- Scroll-progress rail: pure CSS, reads --progress from .scroll-hero -->
@@ -310,5 +321,6 @@
 <script src="script.js"></script>
 <script src="text-reveal.js"></script>
 <script src="enhance.js"></script>
+<script src="hero-audio.js"></script>
 </body>
 </html>

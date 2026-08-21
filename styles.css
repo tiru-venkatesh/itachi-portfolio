@@ -316,6 +316,17 @@ body::after {
   color: var(--paper-soft);
 }
 
+.scroll-hero__manifesto {
+  margin: 0.7rem 0 0;
+  max-width: 30rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  line-height: 1.5;
+  color: var(--paper-muted);
+}
+
 /* ==========================================================
    Text reveal — entrance animation only, fires once.
    ========================================================== */
@@ -344,7 +355,7 @@ body::after {
 }
 .reveal-js [data-reveal="words"].is-revealed .reveal-word {
   animation: wordRise 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
-  animation-delay: calc(var(--i) * 95ms + 150ms);
+  animation-delay: calc(var(--i) * 95ms + 150ms + var(--reveal-offset, 0ms));
 }
 @keyframes wordRise {
   to { transform: translateY(0); }
@@ -357,7 +368,9 @@ body::after {
   animation:
     wordRise 1s cubic-bezier(0.19, 1, 0.22, 1) forwards,
     accentFlare 1.2s ease-out forwards;
-  animation-delay: calc(var(--i) * 95ms + 150ms), calc(var(--i) * 95ms + 150ms + 0.9s);
+  animation-delay:
+    calc(var(--i) * 95ms + 150ms + var(--reveal-offset, 0ms)),
+    calc(var(--i) * 95ms + 150ms + var(--reveal-offset, 0ms) + 0.9s);
 }
 @keyframes accentFlare {
   0%   { text-shadow: 0 0 0 rgba(var(--crimson-rgb), 0); color: inherit; }
@@ -387,6 +400,91 @@ body::after {
   width: 1px;
   height: 28px;
   background: linear-gradient(to bottom, rgba(239, 233, 223, 0.85), transparent);
+}
+
+/* ==========================================================
+   Climax payoff — "Focus." ignites only in the final third of
+   the scroll, timed with the Sharingan glow reaching its peak.
+   Entirely CSS: opacity/scale/glow all read var(--progress)
+   directly, so it costs nothing extra per frame — script.js
+   already writes that property every tick for the glow/dial/
+   crows, this just listens to the same value.
+   ========================================================== */
+.scroll-hero__climax {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14vh;
+  pointer-events: none;
+}
+.scroll-hero__climax-word {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6.5vw, 4.75rem);
+  letter-spacing: 0.01em;
+  color: var(--paper);
+  opacity: clamp(0, calc((var(--progress) - 0.62) * 5), 1);
+  transform:
+    scale(clamp(0.86, calc(0.86 + (var(--progress) - 0.62) * 0.7), 1))
+    translateY(clamp(0px, calc((1 - var(--progress)) * 18px), 18px));
+  text-shadow:
+    0 0 44px rgba(var(--crimson-rgb), clamp(0, calc((var(--progress) - 0.62) * 3), 0.85)),
+    0 0 90px rgba(var(--crimson-rgb), clamp(0, calc((var(--progress) - 0.72) * 2.5), 0.4));
+}
+@media (max-width: 768px) {
+  .scroll-hero__climax { padding-bottom: 10vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hero__climax { display: none; }
+}
+
+/* Sound toggle — created by hero-audio.js. Styled to match the
+   eyebrow's "stamp" language (small square mark + mono label)
+   rather than a generic media-player pill. */
+.scroll-hero__sound-toggle {
+  position: absolute;
+  left: 6vw;
+  bottom: 6vh;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.55em 1.05em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+  background: rgba(5, 4, 5, 0.35);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.scroll-hero__sound-toggle::before {
+  content: '';
+  width: 0.7em;
+  height: 0.7em;
+  border: 1.5px solid currentColor;
+  transform: rotate(-4deg);
+  flex: none;
+}
+.scroll-hero__sound-toggle:hover {
+  color: var(--paper);
+  border-color: var(--crimson-dim);
+}
+/* aria-pressed=true means muted (pressing it engages mute) — dim it
+   further rather than brightening, so "on" visually reads as quieter */
+.scroll-hero__sound-toggle[aria-pressed="true"] {
+  color: var(--paper-faint);
+}
+@media (max-width: 640px) {
+  .scroll-hero__sound-toggle { left: 5vw; bottom: 5vh; font-size: 0.68rem; }
 }
 
 /* ==========================================================
@@ -672,7 +770,9 @@ html {
 .reveal-js [data-reveal="rise"].is-revealed {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.8s var(--ease-ink), transform 0.8s var(--ease-ink);
+  transition:
+    opacity 0.8s var(--ease-ink) var(--reveal-offset, 0ms),
+    transform 0.8s var(--ease-ink) var(--reveal-offset, 0ms);
 }
 
 /* -------------------------------------------------------
